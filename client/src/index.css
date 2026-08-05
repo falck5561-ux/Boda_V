@@ -1,0 +1,83 @@
+/* 1. FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+/* 2. REGLAS DE TAILWIND (No borres esto aunque salga en rojo) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3. ESTILOS GLOBALES */
+@layer base {
+  html {
+    font-family: 'Lato', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0f0f0f; /* Negro mate elegante */
+    color: #F9F1D8; /* Dorado crema */
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Títulos elegantes */
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* 4. PERSONALIZACIÓN DE INTERFAZ */
+
+/* Selección de texto en dorado */
+::selection {
+  background-color: #D4AF37;
+  color: #000000;
+}
+
+/* Scrollbar Dorada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #18181b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #855a15 0%, #D4AF37 50%, #855a15 100%);
+  border-radius: 4px;
+}
+
+/* 5. ANIMACIONES (Importante para el Escáner y Menús) */
+@layer utilities {
+  
+  /* LÁSER DEL ESCÁNER QR */
+  @keyframes scan {
+    0% { top: 0%; opacity: 0.6; box-shadow: 0 0 5px rgba(239, 68, 68, 0.5); }
+    50% { top: 95%; opacity: 1; box-shadow: 0 0 15px rgba(239, 68, 68, 0.9); }
+    100% { top: 0%; opacity: 0.6; box-shadow: 0 0 5px rgba(239, 68, 68, 0.5); }
+  }
+
+  .animate-scan {
+    animation: scan 2.5s ease-in-out infinite;
+  }
+
+  /* APARICIÓN SUAVE (FADE IN) */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  /* TEXTO ORO (Opcional) */
+  .text-gold-gradient {
+    background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
